@@ -10,8 +10,11 @@
 <body>
   <main class="todo-app">
     <header class="todo-header">
-      <h1>Tasks</h1>
-      <p id="task-count" class="task-count">0 remaining</p>
+      <div>
+        <h1>Tasks</h1>
+        <p class="subtitle">Organize what’s next and track what’s done.</p>
+      </div>
+      <p id="task-count" class="task-count">0 pending</p>
     </header>
 
     <form id="todo-form" class="todo-form" novalidate>
@@ -20,17 +23,40 @@
         id="todo-input"
         class="todo-input"
         type="text"
-        placeholder="Add a task..."
+        placeholder="What needs to be done?"
         autocomplete="off"
       />
-      <button type="submit" class="add-btn">Add</button>
+      <button type="submit" class="add-btn">Add Task</button>
     </form>
 
     <p id="error-msg" class="error-msg" role="alert" aria-live="polite"></p>
 
-    <ul id="todo-list" class="todo-list"></ul>
-    <p id="empty-state" class="empty-state">No tasks yet. Add one above.</p>
-    <p id="task-cmp" class="task-cmp"></p>
+    <div id="lists-container" class="lists-container">
+      <!-- Pending Section -->
+      <section class="task-section" aria-labelledby="pending-heading">
+        <div class="section-header">
+          <h2 id="pending-heading">Pending</h2>
+          <span id="pending-count" class="badge">0</span>
+        </div>
+        <ul id="pending-list" class="todo-list"></ul>
+        <p id="pending-empty" class="empty-state">No pending tasks. Add one above.</p>
+      </section>
+
+      <!-- Completed Section -->
+      <section class="task-section" aria-labelledby="completed-heading">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 id="completed-heading">Completed</h2>
+            <span id="completed-count" class="badge badge-done">0</span>
+          </div>
+          <button id="clear-completed-btn" type="button" class="clear-btn is-hidden">
+            Clear completed
+          </button>
+        </div>
+        <ul id="completed-list" class="todo-list"></ul>
+        <p id="completed-empty" class="empty-state">Completed tasks will appear here.</p>
+      </section>
+    </div>
   </main>
 </body>
 </html>
