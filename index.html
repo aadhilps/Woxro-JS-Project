@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="todo-app">
+    <header class="todo-header">
+      <h1>Tasks</h1>
+      <p id="task-count" class="task-count">0 remaining</p>
+    </header>
+
+    <form id="todo-form" class="todo-form" novalidate>
+      <label for="todo-input" class="sr-only">New task</label>
+      <input
+        id="todo-input"
+        class="todo-input"
+        type="text"
+        placeholder="Add a task..."
+        autocomplete="off"
+      />
+      <button type="submit" class="add-btn">Add</button>
+    </form>
+
+    <p id="error-msg" class="error-msg" role="alert" aria-live="polite"></p>
+
+    <ul id="todo-list" class="todo-list"></ul>
+    <p id="empty-state" class="empty-state">No tasks yet. Add one above.</p>
+    <p id="task-cmp" class="task-cmp"></p>
+  </main>
+</body>
+</html>
